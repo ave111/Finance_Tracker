@@ -89,9 +89,9 @@ def parse_indian_sms(sms_body: str, sender: str, date: str) -> Optional[ParsedTr
     
     # Extract amount
     amount_patterns = [
-        r'(?:INR|RS\.?|₹)\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)',
-        r'([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)\s*(?:INR|RS|RUPEES)',
-        r'(?:DEBITED|CREDITED|PAID|RECEIVED)\s+(?:WITH\s+)?(?:INR|RS\.?|₹)?\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{2})?)',
+        r'(?:INR|RS\.?|₹)\s*([0-9]+(?:,[0-9]+)*(?:\.[0-9]{1,2})?)',
+        r'([0-9]+(?:,[0-9]+)*(?:\.[0-9]{1,2})?)\s*(?:INR|RS|RUPEES)',
+        r'(?:DEBITED|CREDITED|PAID|RECEIVED)\s+(?:WITH\s+)?(?:INR|RS\.?|₹)?\s*([0-9]+(?:,[0-9]+)*(?:\.[0-9]{1,2})?)',
     ]
     
     amount = None
